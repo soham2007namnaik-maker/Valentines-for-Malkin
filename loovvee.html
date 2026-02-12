@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sharu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass card */
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.25);
+    padding: 50px 60px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.8s ease;
+}
+
+/* Hide final initially */
+#finalCard {
+    display: none;
+}
+
+/* Title */
+h1 {
+    font-weight: 600;
+    color: #ff4d88;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 28px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yesBtn {
+    background: #ff4d88;
+    color: white;
+}
+
+.noBtn {
+    background: #ffffffaa;
+    color: #444;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* No section */
+#noSection {
+    display: none;
+    margin-top: 25px;
+    animation: fadeIn 0.8s ease;
+}
+
+#noSection img {
+    width: 220px;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff4d6d;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Final soft floating hearts */
+.pinkHeart {
+    position: absolute;
+    color: #ff99c8;
+    font-size: 18px;
+    animation: softFloat 6s infinite ease-in-out;
+}
+
+@keyframes softFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="firstCard">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button class="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+        <button class="noBtn" onclick="noClicked()">No 😢</button>
+    </div>
+
+    <div id="noSection">
+        <h3>Please maan ja yaar 🥺</h3>
+        <img src="https://img.sanishtech.com/u/c76424a13ed8a63fd563711a83e8ef94.jpeg" alt="Please Image">
+    </div>
+</div>
+
+<div class="card" id="finalCard">
+    <h1>Sharu, you're my Valentine now!! 💖</h1>
+</div>
+
+<script>
+
+function noClicked() {
+    document.getElementById("noSection").style.display = "block";
+}
+
+function yesClicked() {
+
+    // Heart transition
+    for (let i = 0; i < 150; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+
+    document.getElementById("firstCard").style.opacity = "0";
+    document.getElementById("firstCard").style.transform = "scale(0.9)";
+
+    setTimeout(() => {
+        document.getElementById("firstCard").style.display = "none";
+        let final = document.getElementById("finalCard");
+        final.style.display = "block";
+        final.style.opacity = "0";
+        final.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+            final.style.opacity = "1";
+            final.style.transform = "scale(1)";
+        }, 100);
+
+        createFinalHearts();
+
+    }, 2500);
+}
+
+function createFinalHearts() {
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "pinkHeart";
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>
